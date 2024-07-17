@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ThreadsTabView: View {
     @State private var selectedTab = 0
+    @State private var isCreateThreadViewPresented = false
     
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -23,7 +24,8 @@ struct ThreadsTabView: View {
                     Image(systemName: "magnifyingglass")
                 }
                 .tag(1)
-            CreateThreadView()
+           Rectangle()
+                .foregroundColor(.clear)
                 .tabItem {
                     Image(systemName: "plus")
                 }
@@ -41,6 +43,14 @@ struct ThreadsTabView: View {
                 }
                 .tag(4)
         }
+        .onChange(of: selectedTab, { oldValue, newValue in
+            isCreateThreadViewPresented = selectedTab == 2
+        })
+        .sheet(isPresented: $isCreateThreadViewPresented,
+               onDismiss: { selectedTab = 0 },
+               content: {
+            CreateThreadView()
+        })
         .tint(.black)
     }
 }

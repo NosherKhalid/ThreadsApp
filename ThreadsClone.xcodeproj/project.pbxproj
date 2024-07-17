@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		1F8093BC2C45434A00E41EA4 /* UserCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8093BB2C45434A00E41EA4 /* UserCell.swift */; };
+		1F8093C22C46AF0000E41EA4 /* ProfileThreadFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8093C12C46AF0000E41EA4 /* ProfileThreadFilter.swift */; };
+		1F8093C62C46C75000E41EA4 /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8093C52C46C75000E41EA4 /* EditProfileView.swift */; };
 		1F9450492C42C3350009419F /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9450482C42C3350009419F /* ExploreView.swift */; };
 		1F94504D2C42C3AD0009419F /* CreateThreadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F94504C2C42C3AD0009419F /* CreateThreadView.swift */; };
 		1F9450512C42C3FB0009419F /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9450502C42C3FB0009419F /* ActivityView.swift */; };
@@ -28,6 +30,8 @@
 
 /* Begin PBXFileReference section */
 		1F8093BB2C45434A00E41EA4 /* UserCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCell.swift; sourceTree = "<group>"; };
+		1F8093C12C46AF0000E41EA4 /* ProfileThreadFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileThreadFilter.swift; sourceTree = "<group>"; };
+		1F8093C52C46C75000E41EA4 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
 		1F9450482C42C3350009419F /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
 		1F94504C2C42C3AD0009419F /* CreateThreadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateThreadView.swift; sourceTree = "<group>"; };
 		1F9450502C42C3FB0009419F /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
@@ -64,6 +68,30 @@
 				1F8093BB2C45434A00E41EA4 /* UserCell.swift */,
 			);
 			path = " Components";
+			sourceTree = "<group>";
+		};
+		1F8093C02C46AED600E41EA4 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				1F8093C12C46AF0000E41EA4 /* ProfileThreadFilter.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		1F8093C32C46C73D00E41EA4 /* EditProfile */ = {
+			isa = PBXGroup;
+			children = (
+				1F8093C42C46C74300E41EA4 /* Views */,
+			);
+			path = EditProfile;
+			sourceTree = "<group>";
+		};
+		1F8093C42C46C74300E41EA4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1F8093C52C46C75000E41EA4 /* EditProfileView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		1F9450442C42C3070009419F /* Feed */ = {
@@ -134,6 +162,8 @@
 		1F9450522C42C40B0009419F /* Profile */ = {
 			isa = PBXGroup;
 			children = (
+				1F8093C32C46C73D00E41EA4 /* EditProfile */,
+				1F8093C02C46AED600E41EA4 /* Model */,
 				1F9450532C42C4150009419F /* Views */,
 			);
 			path = Profile;
@@ -345,6 +375,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1F9450592C42DE810009419F /* ImageLoaderView.swift in Sources */,
+				1F8093C62C46C75000E41EA4 /* EditProfileView.swift in Sources */,
 				1F984CB22C42B94300474197 /* FeedView.swift in Sources */,
 				1FB0AF352C3FCA50002A9E76 /* LoginView.swift in Sources */,
 				1FB0AF1D2C3FC8E4002A9E76 /* ContentView.swift in Sources */,
@@ -354,6 +385,7 @@
 				1F9450572C42DE1F0009419F /* FeedCell.swift in Sources */,
 				1F984CB02C42AEC200474197 /* ThreadsTabView.swift in Sources */,
 				1FB0AF1B2C3FC8E4002A9E76 /* ThreadsCloneApp.swift in Sources */,
+				1F8093C22C46AF0000E41EA4 /* ProfileThreadFilter.swift in Sources */,
 				1FB0AF372C3FF3E7002A9E76 /* ViewModifiers.swift in Sources */,
 				1F9450492C42C3350009419F /* ExploreView.swift in Sources */,
 				1F94505B2C42DEB40009419F /* Constants.swift in Sources */,
