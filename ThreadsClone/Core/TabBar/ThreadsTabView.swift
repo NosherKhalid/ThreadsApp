@@ -10,6 +10,7 @@ import SwiftUI
 struct ThreadsTabView: View {
     @State private var selectedTab = 0
     @State private var isCreateThreadViewPresented = false
+    @State private var recentSelectedTab = 0
     
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -43,11 +44,12 @@ struct ThreadsTabView: View {
                 }
                 .tag(4)
         }
-        .onChange(of: selectedTab, { oldValue, newValue in
+        .onChange(of: selectedTab, { oldValue, _  in
+            recentSelectedTab = oldValue
             isCreateThreadViewPresented = selectedTab == 2
         })
         .sheet(isPresented: $isCreateThreadViewPresented,
-               onDismiss: { selectedTab = 0 },
+               onDismiss: { selectedTab = recentSelectedTab },
                content: {
             CreateThreadView()
         })
