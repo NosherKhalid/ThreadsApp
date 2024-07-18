@@ -9,9 +9,8 @@ import SwiftUI
 
 struct LoginView: View {
     
-    @State private  var email: String = ""
-    @State private var password: String
-    = ""
+    @StateObject var viewModel = LoginViewModel()
+   
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
@@ -20,11 +19,11 @@ struct LoginView: View {
                     .resizable()
                     .frame(width: 120, height: 120)
                 VStack {
-                    TextField("Enter your email", text: $email)
+                    TextField("Enter your email", text: $viewModel.email)
                         .modifier(ThreadsTextFieldModifier())
                     Spacer()
                         .frame(height: 15)
-                    SecureField("Enter your password", text: $password)
+                    SecureField("Enter your password", text: $viewModel.password)
                         .modifier(ThreadsTextFieldModifier())
                 }
                 HStack {
@@ -41,7 +40,9 @@ struct LoginView: View {
                 .padding(.horizontal)
                 
                 Button(action: {
-                    //TODO: -
+                    Task {
+                        try await viewModel.signInUser()
+                    }
                 }, label: {
                     Text("Login")
                 })

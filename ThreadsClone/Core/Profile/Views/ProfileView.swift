@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ProfileView: View {
     
+    @StateObject var viewModel = ProfileViewModel()
     @State private var selectedFilter: ProfileThreadFilter = .threads
     private var filterWidth: CGFloat {
         let count = CGFloat( ProfileThreadFilter.allCases.count)
@@ -90,7 +91,13 @@ struct ProfileView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Image(systemName: "line.3.horizontal")
+                    Button("Sign out") {
+                        Task {
+                            await viewModel.signOutUser()
+                        }
+                    }
+                    .foregroundColor(.black)
+                    .fontWeight(.semibold)
                 }
             }
         }
