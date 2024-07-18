@@ -9,12 +9,8 @@ import SwiftUI
 
 struct RegistrationView: View {
     
+    @StateObject private var viewModel = RegistrationViewModel()
     @Environment(\.dismiss) var dismiss
-    @State private  var email: String = ""
-    @State private var password: String
-    = ""
-    @State private var username: String = ""
-    @State private var fullname: String = ""
     
     var body: some View {
         NavigationStack {
@@ -24,18 +20,20 @@ struct RegistrationView: View {
                     .resizable()
                     .frame(width: 120, height: 120)
                 VStack(spacing: 10) {
-                    TextField("Enter your email", text: $email)
+                    TextField("Enter your email", text: $viewModel.email)
                         .modifier(ThreadsTextFieldModifier())
-                    TextField("Enter your password", text: $password)
+                    SecureField("Enter your password", text: $viewModel.password)
                         .modifier(ThreadsTextFieldModifier())
-                    TextField("Enter your username", text: $username)
+                    TextField("Enter your username", text: $viewModel.username)
                         .modifier(ThreadsTextFieldModifier())
-                    TextField("Enter your fullname", text: $fullname)
+                    TextField("Enter your fullname", text: $viewModel.fullname)
                         .modifier(ThreadsTextFieldModifier())
                 }
                 
                 Button(action: {
-                    //TODO: -
+                    Task {
+                        try await viewModel.createUser()
+                    }
                 }, label: {
                     Text("Sign Up")
                 })

@@ -24,7 +24,7 @@ struct LoginView: View {
                         .modifier(ThreadsTextFieldModifier())
                     Spacer()
                         .frame(height: 15)
-                    TextField("Enter your password", text: $password)
+                    SecureField("Enter your password", text: $password)
                         .modifier(ThreadsTextFieldModifier())
                 }
                 HStack {
