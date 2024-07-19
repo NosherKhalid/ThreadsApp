@@ -21,12 +21,15 @@ struct RegistrationView: View {
                     .frame(width: 120, height: 120)
                 VStack(spacing: 10) {
                     TextField("Enter your email", text: $viewModel.email)
+                        .autocapitalization(.none)
                         .modifier(ThreadsTextFieldModifier())
                     SecureField("Enter your password", text: $viewModel.password)
                         .modifier(ThreadsTextFieldModifier())
                     TextField("Enter your username", text: $viewModel.username)
+                        .autocapitalization(.none)
                         .modifier(ThreadsTextFieldModifier())
                     TextField("Enter your fullname", text: $viewModel.fullname)
+                        .autocapitalization(.none)
                         .modifier(ThreadsTextFieldModifier())
                 }
                 

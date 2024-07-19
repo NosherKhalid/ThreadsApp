@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct   ContentView: View {
+struct ContentView: View {
     
     @StateObject var viewModel = ContentViewModel()
     

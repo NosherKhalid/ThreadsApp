@@ -18,8 +18,10 @@ class ContentViewModel: ObservableObject {
         setUpSubscribers()
     }
     
-    private func  setUpSubscribers(){
-        AuthService.shared.$userSession.sink { [weak self] user in
+    private func setUpSubscribers(){
+        AuthService.shared.$userSession	
+            .receive(on: RunLoop.main)
+            .sink { [weak self] user in
             self?.userSession = user
         }
         .store(in: &cancellables)

@@ -7,6 +7,7 @@
 
 import Foundation
 import Firebase
+import FirebaseFirestore
 
 class AuthService {
     
@@ -36,9 +37,15 @@ class AuthService {
         do {
             let result =  try await Auth.auth().createUser(withEmail: email.lowercased(), password: password)
             self.userSession = result.user
-            debugPrint("DEBUG: User created \(result.user.uid)")
+            try await uploadUserData(id: result.user.uid, email: email, username: username, fullName: fullName)
         } catch {
             debugPrint("DEBUG: Error creating user \(error.localizedDescription)")
         }
+    }
+    
+    private func uploadUserData(id: String, email: String, username: String, fullName: String) async throws {
+        let user = User(id: id, userName: username, email: email, fullName: fullName)
+        guard let result = try? Firestore.Encoder().encode(user) else { return }
+        try? await Firestore.firestore().collection("users").document(id).setData(result)
     }
 }
