@@ -20,6 +20,7 @@ struct LoginView: View {
                     .frame(width: 120, height: 120)
                 VStack {
                     TextField("Enter your email", text: $viewModel.email)
+                        .autocapitalization(.none)
                         .modifier(ThreadsTextFieldModifier())
                     Spacer()
                         .frame(height: 15)

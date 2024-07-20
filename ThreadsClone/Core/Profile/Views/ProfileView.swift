@@ -17,6 +17,10 @@ struct ProfileView: View {
     }
     @Namespace var animation
     
+    private var currentUser: User? {
+        return viewModel.currentUser
+    }
+    
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -24,10 +28,10 @@ struct ProfileView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text("Charles Leclerc")
+                                Text(currentUser?.fullName ?? "")
                                     .font(.title3)
                                     .fontWeight(. semibold)
-                                Text("charles_leclerc")
+                                Text(currentUser?.userName ?? "")
                                     .font(.footnote)
                                     .fontWeight(.medium)
                             }
@@ -35,8 +39,10 @@ struct ProfileView: View {
                             ImageLoaderView()
                         }
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Formula one Driver")
-                                .font(.subheadline)
+                            if let bio = currentUser?.bio {
+                                Text(bio)
+                                    .font(.subheadline)
+                            }
                             Text("2 followers")
                                 .font(.caption)
                                 .foregroundStyle(.gray)

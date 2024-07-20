@@ -22,6 +22,7 @@ class AuthService {
         do {
             let result = try await Auth.auth().signIn(withEmail: email.lowercased(), password: password)
             self.userSession = result.user
+            try await UserService.shared.getUserData()
             debugPrint("DEBUG: User signed in")
         } catch {
             debugPrint("DEBUG: Cannot Sign in \(error.localizedDescription)")
@@ -31,6 +32,7 @@ class AuthService {
     func signOutUser() async  {
         try? Auth.auth().signOut()
         self.userSession = nil
+        UserService.shared.reset()
     }
     
     func createUser(email: String, password: String, username: String, fullName: String) async throws {
@@ -47,5 +49,6 @@ class AuthService {
         let user = User(id: id, userName: username, email: email, fullName: fullName)
         guard let result = try? Firestore.Encoder().encode(user) else { return }
         try? await Firestore.firestore().collection("users").document(id).setData(result)
+        UserService.shared.currentUser = user
     }
 }
