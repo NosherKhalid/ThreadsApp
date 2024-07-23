@@ -35,7 +35,6 @@ class UserService {
         let docRef = Firestore.firestore().collection("users").document(docId)
         do {
             self.currentUser = try await docRef.getDocument(as: User.self)
-            debugPrint("DEBUG: User Info is: \(String(describing: self.currentUser))")
         } catch {
             debugPrint("DEBUG: Error in fetching user data \(error.localizedDescription)")
         }

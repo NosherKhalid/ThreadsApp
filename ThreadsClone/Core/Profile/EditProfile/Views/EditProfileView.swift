@@ -6,12 +6,15 @@
 //
 
 import SwiftUI
+import PhotosUI
 
 struct EditProfileView: View {
     
     @State private var link: String = ""
     @State private var bio: String = ""
     @State private var isProfilePrivate = false
+    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var viewModel: CurrentUserProfileViewModel
     
     var body: some View {
         NavigationStack {
@@ -23,12 +26,27 @@ struct EditProfileView: View {
                     VStack {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text("Name")
+                                Text(viewModel.currentUser?.fullName ?? "")
                                     .fontWeight(.semibold)
-                                Text("Charles Leclerc")
+                                Text(viewModel.currentUser?.userName ?? "")
                             }
                             Spacer()
-                            ImageLoaderView()
+                            PhotosPicker(selection: $viewModel.imageItem) {
+                                if let image = viewModel.profileImage {
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 40, height: 40)
+                                        .clipShape(Circle())
+                                }  else {
+                                    ImageLoaderView()
+                                }
+                            }
+                            .onChange(of: viewModel.imageItem) {
+                                Task {
+                                    try await viewModel.loadProfileImage()
+                                }
+                            }
                         }
                     }
                     Divider()
@@ -70,7 +88,9 @@ struct EditProfileView: View {
             .navigationTitle("Edit Profile").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Text("Cancel")
+                    Button("Cancel"){
+                     dismiss()
+                    }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Text("Done")
@@ -82,5 +102,5 @@ struct EditProfileView: View {
 }
 
 #Preview {
-    EditProfileView()
+    EditProfileView().environmentObject(CurrentUserProfileViewModel())
 }
