@@ -16,11 +16,21 @@ class UserService {
     
     private init() {
         Task {
-            try await getUserData()
+            try await fetchCurrentUser()
         }
     }
     
-    func getUserData() async throws {
+    func fetchAllUsers() async throws -> [User] {
+        let currentUserId = Auth.auth().currentUser?.uid
+        let querySnapshot = try await Firestore.firestore().collection("users").getDocuments()
+        return querySnapshot.documents.compactMap({ docUser in
+            try? docUser.data(as: User.self)
+        }).filter { user in
+            user.id != currentUserId
+        }
+    }
+    
+    func fetchCurrentUser() async throws {
         guard let docId = Auth.auth().currentUser?.uid else { return }
         let docRef = Firestore.firestore().collection("users").document(docId)
         do {
@@ -34,5 +44,7 @@ class UserService {
     func reset(){
         self.currentUser = nil
     }
+    
+    
     
 }

@@ -1,14 +1,18 @@
 //
-//  ProfileViewModel.swift
+//  CurrentUserProfileViewModel.swift
 //  ThreadsClone
 //
-//  Created by Nosher Khalid on 7/18/24.
+//  Created by Nosher Khalid on 7/21/24.
 //
+
+import Foundation
+
+
 
 import Foundation
 import Combine
 
-class ProfileViewModel: ObservableObject {
+class CurrentUserProfileViewModel: ObservableObject {
     
     @Published var currentUser: User?
     private var cancellables = Set<AnyCancellable>()
@@ -22,7 +26,6 @@ class ProfileViewModel: ObservableObject {
             .receive(on: RunLoop.main)
             .sink { user in
                 self.currentUser = user
-                print("DEBUG: User Info in viewModel is: \(String(describing: self.currentUser))")
             }
             .store(in: &cancellables)
     }
@@ -33,6 +36,6 @@ class ProfileViewModel: ObservableObject {
     
     @MainActor
     func getUserData() async throws {
-        try await UserService.shared.getUserData()
+        try await UserService.shared.fetchCurrentUser()
     }
 }

@@ -1,11 +1,11 @@
 {
   "images" : [
     {
-      "filename" : "threads_icon.svg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "threads_icon.svg",
       "idiom" : "universal",
       "scale" : "2x"
     },

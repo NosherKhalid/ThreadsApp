@@ -22,7 +22,7 @@ class AuthService {
         do {
             let result = try await Auth.auth().signIn(withEmail: email.lowercased(), password: password)
             self.userSession = result.user
-            try await UserService.shared.getUserData()
+            try await UserService.shared.fetchCurrentUser()
             debugPrint("DEBUG: User signed in")
         } catch {
             debugPrint("DEBUG: Cannot Sign in \(error.localizedDescription)")

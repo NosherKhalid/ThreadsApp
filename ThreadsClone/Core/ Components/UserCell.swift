@@ -8,17 +8,18 @@
 import SwiftUI
 
 struct UserCell: View {
+    var user: User
     var body: some View {
         VStack {
             HStack(alignment: .top, spacing: 8) {
                 ImageLoaderView()
                 HStack {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("Username")
+                    VStack(alignment: .leading) {
+                        Text(user.userName)
                             .font(.footnote)
                             .fontWeight(.semibold)
                             .lineLimit(1)
-                        Text("Thread Content")
+                        Text(user.fullName)
                             .font(.footnote)
                             .fontWeight(.regular)
                             .multilineTextAlignment(.leading)
@@ -32,13 +33,19 @@ struct UserCell: View {
                             RoundedRectangle(cornerRadius: 10)
                                 .stroke(Color(.systemGray4), lineWidth: 1.0)
                         }
+                        .onTapGesture {
+                            debugPrint("DEBUG: Follow button pressed")
+                        }
                 }
+                .foregroundColor(.black)
             }
             .padding(.horizontal)
         }
     }
 }
 
-#Preview {
-    UserCell()
+struct UserCell_Previews: PreviewProvider {
+    static var previews: some View {
+        UserCell(user: User.mockUser)
+    }
 }
