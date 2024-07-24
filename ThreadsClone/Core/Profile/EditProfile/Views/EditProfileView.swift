@@ -14,7 +14,7 @@ struct EditProfileView: View {
     @State private var bio: String = ""
     @State private var isProfilePrivate = false
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var viewModel: CurrentUserProfileViewModel
+    @StateObject var viewModel: EditProfileViewModel
     
     var body: some View {
         NavigationStack {
@@ -26,9 +26,9 @@ struct EditProfileView: View {
                     VStack {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text(viewModel.currentUser?.fullName ?? "")
+                                Text(viewModel.user.fullName)
                                     .fontWeight(.semibold)
-                                Text(viewModel.currentUser?.userName ?? "")
+                                Text(viewModel.user.userName)
                             }
                             Spacer()
                             PhotosPicker(selection: $viewModel.imageItem) {
@@ -93,8 +93,13 @@ struct EditProfileView: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Text("Done")
-                        .fontWeight(.semibold)
+                    Button("Done") {
+                        Task {
+                            await viewModel.uploadProfileImage()                            
+                        }
+                        dismiss()
+                    }
+                    .fontWeight(.semibold)
                 }
             }
         }
@@ -102,5 +107,5 @@ struct EditProfileView: View {
 }
 
 #Preview {
-    EditProfileView().environmentObject(CurrentUserProfileViewModel())
+    EditProfileView(viewModel: EditProfileViewModel(user: User.mockUser))
 }

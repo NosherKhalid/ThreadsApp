@@ -39,8 +39,7 @@ struct CurrentUserProfileView: View {
                     })
                     .sheet(isPresented: $showEditProfileView, content: {
                         if let user = currentUser {
-                            EditProfileView()
-                                .environmentObject(viewModel)
+                            EditProfileView(viewModel: EditProfileViewModel(user: user))
                         }
                     })
                     .padding(.bottom)
