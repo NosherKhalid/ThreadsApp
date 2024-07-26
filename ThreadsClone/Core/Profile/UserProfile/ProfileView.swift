@@ -39,6 +39,7 @@ struct ProfileView: View {
                 Spacer()
             }
         }
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

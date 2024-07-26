@@ -39,7 +39,7 @@ struct EditProfileView: View {
                                         .frame(width: 40, height: 40)
                                         .clipShape(Circle())
                                 }  else {
-                                    ImageLoaderView()
+                                    ImageLoaderView(user: viewModel.user)
                                 }
                             }
                             .onChange(of: viewModel.imageItem) {
@@ -89,13 +89,13 @@ struct EditProfileView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel"){
-                     dismiss()
+                        dismiss()
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") {
                         Task {
-                            await viewModel.uploadProfileImage()                            
+                             await viewModel.uploadUserData()
                         }
                         dismiss()
                     }

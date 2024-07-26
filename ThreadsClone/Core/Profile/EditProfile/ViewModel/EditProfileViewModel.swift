@@ -20,6 +20,10 @@ class EditProfileViewModel: ObservableObject {
         self.user = user
     }
     
+    func uploadUserData() async {
+        try? await uploadProfileImage()
+    }
+    
     @MainActor
     func loadProfileImage() async throws {
         do {
@@ -33,12 +37,15 @@ class EditProfileViewModel: ObservableObject {
         }
     }
     
-    func uploadProfileImage() async {
-        guard let imageData = self.uiimage?.jpegData(compressionQuality: 0.5) else { return }
-        ImageUploader.uploadImage(with: imageData) { url in
-            Firestore.firestore().collection("users").document(self.user.id).updateData(["profileImageUrl": url]) { _ in
-                debugPrint("DEBUG: Iamge successfully updated")
-            }
+    func uploadProfileImage() async throws  {
+        do {
+            guard let imageData = self.uiimage?.jpegData(compressionQuality: 0.25) else { return }
+            guard let imageUrl = try? await ImageUploader.uploadImage(with: imageData) else {
+                return }
+            try await UserService.shared.updateProfileImage(imageUrl: imageUrl)
+            debugPrint("DEBUG: Image uploaded successfully to firebase")
+        } catch {
+            debugPrint("DEBUG: Error uploading image to firebase \(error.localizedDescription)")
         }
     }
 }

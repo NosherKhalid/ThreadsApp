@@ -31,9 +31,4 @@ class CurrentUserProfileViewModel: ObservableObject {
     func signOutUser() async {
         await AuthService.shared.signOutUser()
     }
-    
-    @MainActor 
-    func getUserData() async throws {
-        try await UserService.shared.fetchCurrentUser()
-    }
 }

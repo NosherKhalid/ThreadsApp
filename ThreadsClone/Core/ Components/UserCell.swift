@@ -12,7 +12,7 @@ struct UserCell: View {
     var body: some View {
         VStack {
             HStack(alignment: .top, spacing: 8) {
-                ImageLoaderView()
+                ImageLoaderView(user: user)
                 HStack {
                     VStack(alignment: .leading) {
                         Text(user.userName)

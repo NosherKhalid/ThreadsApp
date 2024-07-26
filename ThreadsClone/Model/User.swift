@@ -19,6 +19,6 @@ struct User: Identifiable, Codable, Hashable {
 
 extension User {
     static var mockUser: User {
-        return User(id: UUID().uuidString, userName: "Ava", email: "avamax@abc.com", fullName: "Ava Max")
+        return User(id: UUID().uuidString, userName: "Ava", email: "avamax@abc.com", fullName: "Ava Max", profileImageUrl: Constants.randomImage)
     }
 }

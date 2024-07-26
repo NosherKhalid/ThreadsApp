@@ -8,17 +8,26 @@
 import SwiftUI
 
 struct ImageLoaderView: View {
+    var user: User?
     var body: some View {
-        AsyncImage(url: URL(string: Constants.randomImage)) { image in
-            image.image?
+        if let imageUrl = user?.profileImageUrl {
+            AsyncImage(url: URL(string: imageUrl )) { image in
+                image.image?
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 40, height: 40)
+                        .clipShape(Circle())
+            }
+        } else {
+            Image(systemName: "person.circle.fill")
                 .resizable()
                 .aspectRatio(contentMode: .fill)
                 .frame(width: 40, height: 40)
-                .clipShape(Circle())
+                .foregroundColor(Color(.systemGray4))
         }
     }
 }
 
 #Preview {
-    ImageLoaderView()
+    ImageLoaderView(user: User.mockUser)
 }

@@ -15,7 +15,7 @@ struct CreateThreadView: View {
         NavigationStack  {
             VStack {
                 HStack() {
-                    ImageLoaderView()
+                    ImageLoaderView(user: nil)
                     VStack(alignment: .leading, spacing: 4) {
                         Text("charles_leclerc")
                             .fontWeight(.semibold)

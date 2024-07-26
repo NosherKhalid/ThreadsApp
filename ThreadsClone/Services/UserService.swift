@@ -40,6 +40,12 @@ class UserService {
         }
     }
     
+    func updateProfileImage(imageUrl: String) async throws {
+        guard let currentUserId = Auth.auth().currentUser?.uid else { return }
+        try await Firestore.firestore().collection("users").document(currentUserId).updateData(["profileImageUrl": imageUrl])
+        try await fetchCurrentUser()
+    }
+    
     func reset(){
         self.currentUser = nil
     }

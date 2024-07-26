@@ -16,6 +16,10 @@ struct CurrentUserProfileView: View {
         return viewModel.currentUser
     }
     
+    init () {
+        debugPrint("DEBUG: Current User Profile View load")
+    }
+    
     var body: some View {
         NavigationStack {
             ScrollView {

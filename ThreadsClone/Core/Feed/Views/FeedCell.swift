@@ -11,7 +11,7 @@ struct FeedCell: View {
     var body: some View {
         VStack {
             HStack(alignment: .top, spacing: 8) {
-                ImageLoaderView()
+                ImageLoaderView(user: nil)
                     .frame(width: 40, height: 40)
                     .clipShape(Circle())
                 VStack(alignment: .leading, spacing: 0) {
