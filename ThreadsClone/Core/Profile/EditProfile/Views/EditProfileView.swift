@@ -39,7 +39,7 @@ struct EditProfileView: View {
                                         .frame(width: 40, height: 40)
                                         .clipShape(Circle())
                                 }  else {
-                                    ImageLoaderView(user: viewModel.user)
+                                    ImageLoaderView(user: viewModel.user, size: .small)
                                 }
                             }
                             .onChange(of: viewModel.imageItem) {

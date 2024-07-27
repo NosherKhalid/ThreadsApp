@@ -21,7 +21,7 @@ struct ProfileImageHeaderView: View {
                         .fontWeight(.medium)
                 }
                 Spacer()
-                ImageLoaderView(user: user)
+                ImageLoaderView(user: user, size: .medium)
             }
             VStack(alignment: .leading, spacing: 10) {
                 if let bio = user?.bio {
