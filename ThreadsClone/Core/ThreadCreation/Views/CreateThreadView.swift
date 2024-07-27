@@ -9,23 +9,23 @@ import SwiftUI
 
 struct CreateThreadView: View {
     
-    @State private var threadText = ""
     @Environment(\.dismiss) var dismiss
+    @StateObject var viewModel = CreateThreadViewModel()
     var body: some View {
         NavigationStack  {
             VStack {
                 HStack() {
-                    ImageLoaderView(user: nil, size: .small)
+                    ImageLoaderView(user: viewModel.user, size: .small)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("charles_leclerc")
+                        Text(viewModel.user?.userName ?? "")
                             .fontWeight(.semibold)
-                        TextField("Start a thread...", text: $threadText)
+                        TextField("Start a thread...", text: $viewModel.caption)
                     }
                     .font(.footnote)
                     
-                    if !threadText.isEmpty {
+                    if !viewModel.caption.isEmpty {
                         Button(action: {
-                            threadText = ""
+                            viewModel.caption = ""
                         }, label: {
                             Image(systemName: "xmark")
                                 .resizable()
@@ -49,10 +49,13 @@ struct CreateThreadView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Post") {
-                        
+                        Task {
+                            try await viewModel.createThread()
+                            dismiss()
+                        }
                     }
-                    .opacity(threadText.isEmpty ? 0.5 : 1.0)
-                    .disabled(threadText.isEmpty)
+                    .opacity(viewModel.caption.isEmpty ? 0.5 : 1.0)
+                    .disabled(viewModel.caption.isEmpty)
                     .font(.subheadline)
                     .fontWeight(.semibold)
                 }

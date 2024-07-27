@@ -12,6 +12,9 @@
 		1F35EC622C4C3D6500AAC247 /* ExploreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F35EC612C4C3D6500AAC247 /* ExploreViewModel.swift */; };
 		1F35EC642C4C463E00AAC247 /* PreviewProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F35EC632C4C463E00AAC247 /* PreviewProvider.swift */; };
 		1F3DE1492C54EA100086D177 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 1F3DE1482C54EA100086D177 /* Kingfisher */; };
+		1F6A9A8E2C5548F600742317 /* Thread.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6A9A8D2C5548F600742317 /* Thread.swift */; };
+		1F6A9A912C5549A700742317 /* CreateThreadViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6A9A902C5549A700742317 /* CreateThreadViewModel.swift */; };
+		1F6A9A932C5549D300742317 /* ThreadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6A9A922C5549D300742317 /* ThreadService.swift */; };
 		1F8093BC2C45434A00E41EA4 /* UserCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8093BB2C45434A00E41EA4 /* UserCell.swift */; };
 		1F8093C22C46AF0000E41EA4 /* ProfileThreadFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8093C12C46AF0000E41EA4 /* ProfileThreadFilter.swift */; };
 		1F8093C62C46C75000E41EA4 /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8093C52C46C75000E41EA4 /* EditProfileView.swift */; };
@@ -53,6 +56,9 @@
 		1F35EC5E2C4BD14F00AAC247 /* UserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserService.swift; sourceTree = "<group>"; };
 		1F35EC612C4C3D6500AAC247 /* ExploreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreViewModel.swift; sourceTree = "<group>"; };
 		1F35EC632C4C463E00AAC247 /* PreviewProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewProvider.swift; sourceTree = "<group>"; };
+		1F6A9A8D2C5548F600742317 /* Thread.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Thread.swift; sourceTree = "<group>"; };
+		1F6A9A902C5549A700742317 /* CreateThreadViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateThreadViewModel.swift; sourceTree = "<group>"; };
+		1F6A9A922C5549D300742317 /* ThreadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadService.swift; sourceTree = "<group>"; };
 		1F8093BB2C45434A00E41EA4 /* UserCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCell.swift; sourceTree = "<group>"; };
 		1F8093C12C46AF0000E41EA4 /* ProfileThreadFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileThreadFilter.swift; sourceTree = "<group>"; };
 		1F8093C52C46C75000E41EA4 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
@@ -106,6 +112,14 @@
 			isa = PBXGroup;
 			children = (
 				1F35EC612C4C3D6500AAC247 /* ExploreViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		1F6A9A8F2C55498B00742317 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				1F6A9A902C5549A700742317 /* CreateThreadViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -180,6 +194,7 @@
 		1F94504A2C42C3930009419F /* ThreadCreation */ = {
 			isa = PBXGroup;
 			children = (
+				1F6A9A8F2C55498B00742317 /* ViewModel */,
 				1F94504B2C42C39B0009419F /* Views */,
 			);
 			path = ThreadCreation;
@@ -377,6 +392,7 @@
 			children = (
 				1F35EC5E2C4BD14F00AAC247 /* UserService.swift */,
 				1FE1FC4A2C514303002CA3D1 /* ImageUploader.swift */,
+				1F6A9A922C5549D300742317 /* ThreadService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -385,6 +401,7 @@
 			isa = PBXGroup;
 			children = (
 				1F35EC5C2C4AA1C200AAC247 /* User.swift */,
+				1F6A9A8D2C5548F600742317 /* Thread.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -528,6 +545,7 @@
 				1F984CB22C42B94300474197 /* FeedView.swift in Sources */,
 				1FBF207A2C494CA800644690 /* ContentViewModel.swift in Sources */,
 				1FE1FC4B2C514303002CA3D1 /* ImageUploader.swift in Sources */,
+				1F6A9A932C5549D300742317 /* ThreadService.swift in Sources */,
 				1FB0AF352C3FCA50002A9E76 /* LoginView.swift in Sources */,
 				1FA24DBB2C4D343600C1967D /* CurrentUserProfileView.swift in Sources */,
 				1FB0AF1D2C3FC8E4002A9E76 /* ContentView.swift in Sources */,
@@ -538,6 +556,7 @@
 				1F94504D2C42C3AD0009419F /* CreateThreadView.swift in Sources */,
 				1F9450572C42DE1F0009419F /* FeedCell.swift in Sources */,
 				1F984CB02C42AEC200474197 /* ThreadsTabView.swift in Sources */,
+				1F6A9A912C5549A700742317 /* CreateThreadViewModel.swift in Sources */,
 				1FB0AF1B2C3FC8E4002A9E76 /* ThreadsCloneApp.swift in Sources */,
 				1F8093C22C46AF0000E41EA4 /* ProfileThreadFilter.swift in Sources */,
 				1FB0AF372C3FF3E7002A9E76 /* ViewModifiers.swift in Sources */,
@@ -552,6 +571,7 @@
 				1FA24DC22C4D4F4A00C1967D /* UserContentListView.swift in Sources */,
 				1F35EC5D2C4AA1C200AAC247 /* User.swift in Sources */,
 				1F35EC642C4C463E00AAC247 /* PreviewProvider.swift in Sources */,
+				1F6A9A8E2C5548F600742317 /* Thread.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
