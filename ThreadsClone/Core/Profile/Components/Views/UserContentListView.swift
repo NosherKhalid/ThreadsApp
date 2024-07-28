@@ -9,12 +9,17 @@ import SwiftUI
 
 struct UserContentListView: View {
     
+    @StateObject var viewModel: UserContentListViewModel
     @State private var selectedFilter: ProfileThreadFilter = .threads
     private var filterWidth: CGFloat {
         let count = CGFloat( ProfileThreadFilter.allCases.count)
         return UIScreen.main.bounds.width/count - 16
     }
     @Namespace var animation
+    
+    init(user: User){
+        self._viewModel = StateObject(wrappedValue: UserContentListViewModel(user: user))
+    }
 
     var body: some View {
         VStack {
@@ -43,8 +48,8 @@ struct UserContentListView: View {
                 }
             }
             LazyVStack(content: {
-                ForEach(1...10, id: \.self) { thread in
-                    FeedCell()
+                ForEach(viewModel.threads) { thread in
+                    FeedCell(thread: thread)
                 }
             })
         }
@@ -52,5 +57,5 @@ struct UserContentListView: View {
 }
 
 #Preview {
-    UserContentListView()
+    UserContentListView(user: User.mockUser)
 }

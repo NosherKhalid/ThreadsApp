@@ -6,22 +6,24 @@
 //
 
 import SwiftUI
+import Firebase
 
 struct FeedCell: View {
+    var thread: Thread
     var body: some View {
         VStack {
             HStack(alignment: .top, spacing: 8) {
-                ImageLoaderView(user: nil, size: .small)
+                ImageLoaderView(user: thread.user, size: .small)
                     .frame(width: 40, height: 40)
                     .clipShape(Circle())
                 VStack(alignment: .leading, spacing: 0) {
                     HStack {
-                        Text("Username")
+                        Text(thread.user?.userName ?? "")
                             .font(.footnote)
                             .fontWeight(.semibold)
                             .lineLimit(1)
                         Spacer()
-                        Text("10m")
+                        Text(thread.timeStamp.timestampString())
                             .font(.caption2)
                         Button(action: {
                             
@@ -30,7 +32,7 @@ struct FeedCell: View {
                         })
                         .foregroundStyle(Color.gray)
                     }
-                    Text("Thread Content")
+                    Text(thread.caption)
                         .font(.footnote)
                         .fontWeight(.regular)
                         .multilineTextAlignment(.leading)
@@ -70,9 +72,9 @@ struct FeedCell: View {
 
 #Preview {
     ScrollView {
-        FeedCell()
-        FeedCell()
-        FeedCell()
-        FeedCell()
+        FeedCell(thread: Thread(ownerUid: UUID().uuidString, caption: "Thread 1", timeStamp: Timestamp(), likes: 0))
+//        FeedCell()
+//        FeedCell()
+//        FeedCell()
     }
 }

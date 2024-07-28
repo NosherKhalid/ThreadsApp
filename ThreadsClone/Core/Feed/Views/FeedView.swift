@@ -8,17 +8,20 @@
 import SwiftUI
 
 struct FeedView: View {
+    @StateObject var viewModel = FeedViewModel()
     var body: some View {
         NavigationStack {
             ScrollView {
                 LazyVStack(content: {
-                    ForEach(1...10, id: \.self) { count in
-                        FeedCell()
+                    ForEach(viewModel.threads) { thread in
+                        FeedCell(thread: thread)
                     }
                 })
             }
             .refreshable {
-                debugPrint("DEBUG: Refresh Threads")
+                Task {
+                    try await viewModel.fetchThreads()
+                }
             }
             .navigationTitle("Threads")
             .navigationBarTitleDisplayMode(.inline)

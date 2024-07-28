@@ -35,7 +35,7 @@ struct ProfileView: View {
                 .padding(.bottom)
 
                 // User Content
-                UserContentListView()
+                UserContentListView(user: user)
                 Spacer()
             }
         }

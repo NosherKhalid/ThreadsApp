@@ -17,7 +17,7 @@ struct CurrentUserProfileView: View {
     }
     
     init () {
-        debugPrint("DEBUG: Current User Profile View load")
+//        debugPrint("DEBUG: Current User Profile View load")
     }
     
     var body: some View {
@@ -47,8 +47,9 @@ struct CurrentUserProfileView: View {
                         }
                     })
                     .padding(.bottom)
-                    // User Content
-                    UserContentListView()
+                    if let user = currentUser {
+                        UserContentListView(user: user)
+                    }
                     Spacer()
                 }
             }
